@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Colour tokens (edit here to restyle the whole site) ---------- */
+:root {
+  /* Light: soft lilac-white, mauve accent, dusty rose highlight */
+  --bg: #f8f6f8;
+  --surface: #ffffff;
+  --surface-2: #f1edf2;
+  --ink: #1c1620;
+  --muted: #655b6b;
+  --line: #e7e0e9;
+  --accent: #6e4f7a;
+  --accent-ink: #ffffff;
+  --accent-soft: rgb(110 79 122 / 0.09);
+  --warm: #b0788a;
+  --grid: rgb(28 22 32 / 0.05);
+}
+
+.dark {
+  /* Dark: deep plum-black, soft mauve accent, rose highlight */
+  --bg: #120f15;
+  --surface: #1a161e;
+  --surface-2: #221d27;
+  --ink: #f1ecf3;
+  --muted: #a297a8;
+  --line: #322a38;
+  --accent: #c8a8d6;
+  --accent-ink: #120f15;
+  --accent-soft: rgb(200 168 214 / 0.1);
+  --warm: #e3a9b8;
+  --grid: rgb(241 236 243 / 0.05);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-warm: var(--warm);
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
+  }
+  .dark body {
+    background-image:
+      radial-gradient(60rem 40rem at 90% -10%, rgb(200 168 214 / 0.1), transparent 70%),
+      radial-gradient(50rem 40rem at -10% 110%, rgb(227 169 184 / 0.05), transparent 70%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ---------- Reusable building blocks ---------- */
+@utility container-x {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility section {
+  @apply py-24 sm:py-32;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-surface;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.4s ease;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 cursor-pointer select-none;
+}
+@utility btn-primary {
+  @apply btn bg-ink text-bg hover:opacity-85;
+}
+@utility btn-accent {
+  @apply btn bg-accent text-accent-ink hover:opacity-85;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-surface/60 text-ink hover:border-accent hover:text-accent;
+}
+@utility eyebrow {
+  @apply font-mono text-xs uppercase tracking-[0.18em] text-accent;
+}
+@utility grid-bg {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ---------- Still dot pattern for the hero ---------- */
+@utility dot-bg {
+  background-image: radial-gradient(var(--grid) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+}
