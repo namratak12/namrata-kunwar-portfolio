@@ -6,6 +6,8 @@ My personal portfolio website. I'm a Computer Engineering student from Nepal and
 
 🔗 **Live site:** [namrata-kunwar-portfolio.vercel.app](https://namrata-kunwar-portfolio.vercel.app)
 
+[![Screenshot of the portfolio homepage](docs/screenshot.png)](https://namrata-kunwar-portfolio.vercel.app)
+
 ---
 
 ## About me
