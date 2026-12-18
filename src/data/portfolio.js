@@ -82,5 +82,5 @@ export const navLinks = [
 
 export const site = {
   tagline: 'Curious by nature, developer in the making.',
-  url: 'https://your-portfolio.vercel.app', // your live URL after deploying
+  url: 'https://namrata-kunwar-portfolio.vercel.app',
 };
