@@ -19,7 +19,7 @@ export const personal = {
   photo: 'profile.jpg',
 
   // ✏️ YOUR DETAILS — replace these
-  email: 'namratakunwaar91@gmail.com',
+  email: 'namratakunwar91@gmail.com',
   phone: '', // optional, e.g. '+977 98XXXXXXXX' — leave '' to hide
   github: 'https://github.com/namratak12',
   linkedin: '', // leave '' to hide the LinkedIn icon
