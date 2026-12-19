@@ -116,20 +116,16 @@ export default function PixelRobot() {
 
   useEffect(() => {
     const width = () => (window.innerWidth < 640 ? 64 : 88);
-    let x = null;
-    let vel = 0; // px per ms, signed
-    let frameClock = 0;
-    let step = 0;
-    let facing = 1;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SPEED = 0.05; // px per ms (~50 px/s): a slow, calm walk
+    const PAUSE = 900; // ms it stands at each edge before turning around
+    let x = 12;
+    let dir = 1;
+    let pause = 0;
+    let travelled = 0;
     let lastT = performance.now();
     let raf = 0;
     let shown = -1;
-
-    // Walking pace: it walks steadily towards where it should be instead of jumping there,
-    // and breaks into a run only when it has fallen far behind.
-    const WALK = 0.16; // px per ms (~160 px/s)
-    const RUN = 0.55; // px per ms
-    const ACCEL = 0.0012; // how quickly it speeds up / slows down
 
     const tick = (now) => {
       const dt = Math.min(48, now - lastT) || 16;
@@ -138,56 +134,46 @@ export default function PixelRobot() {
       const H = window.innerHeight;
       const w = width();
       const h = w * (20 / 16);
+      const left = 12;
+      const right = W - w - 84; // stops before the back-to-top button
 
-      // target: back and forth across the screen, once per ~1.4 screens of scrolling
-      const u = window.scrollY / (H * 1.4);
-      const k = Math.floor(u);
-      const f = u - k;
-      const along = k % 2 === 0 ? f : 1 - f;
-      const tx = 12 + along * (W - w - 24);
-      if (x === null) x = tx;
-
-      const gap = tx - x;
-      const running = Math.abs(gap) > W * 0.18;
-      const cruise = running ? RUN : WALK;
-      // ease in and out: slow down as it arrives
-      const wanted = Math.abs(gap) < 2 ? 0 : Math.sign(gap) * Math.min(cruise, Math.abs(gap) * 0.004 + 0.04);
-      vel += Math.max(-ACCEL * dt, Math.min(ACCEL * dt, wanted - vel));
-      x += vel * dt;
-      if (Math.abs(gap) < 0.5 && Math.abs(vel) < 0.02) vel = 0;
-
-      if (vel > 0.01) facing = 1;
-      else if (vel < -0.01) facing = -1;
-
-      // legs: a steady beat while moving, faster when running
-      const moving = Math.abs(vel) > 0.02;
-      let next = 0;
-      if (moving) {
-        frameClock += dt;
-        const beat = running ? 75 : 130; // ms per sprite frame
-        while (frameClock >= beat) {
-          frameClock -= beat;
-          step = (step + 1) % 4;
+      // Walks on its own, all the way across the screen and back, pausing at each end.
+      let moving = false;
+      if (!reduce) {
+        if (pause > 0) {
+          pause -= dt;
+          if (pause <= 0) dir = -dir; // turn around after the pause
+        } else {
+          x += dir * SPEED * dt;
+          travelled += SPEED * dt;
+          moving = true;
+          if (x >= right) {
+            x = right;
+            pause = PAUSE;
+          } else if (x <= left) {
+            x = left;
+            pause = PAUSE;
+          }
         }
-        // cycle order: forward → passing → back → passing
-        next = [1, 2, 3, 2][step];
-      } else {
-        frameClock = 0;
-        step = 0;
       }
+      x = Math.min(Math.max(x, left), Math.max(left, right));
+
+      // legs step in time with the distance walked, so the feet never slide
+      const stride = w * 0.09; // px walked per sprite frame
+      const next = moving ? [1, 2, 3, 2][Math.floor(travelled / stride) % 4] : 0;
       if (next !== shown) {
         shown = next;
         setFrame(next);
       }
 
-      // a one-pixel bounce on the passing frame, a little lean when running
+      // a one-pixel bounce on the passing frame
       const px = w / 16;
-      const bounce = next === 2 ? -px : 0;
-      if (bodyRef.current) bodyRef.current.style.transform = `translateY(${bounce}px) rotate(${running && moving ? 6 : 0}deg)`;
-      if (dust.current) dust.current.style.opacity = running && moving ? '1' : '0';
+      if (bodyRef.current) bodyRef.current.style.transform = `translateY(${next === 2 ? -px : 0}px)`;
+      if (dust.current) dust.current.style.opacity = '0';
+      const facing = dir;
 
       const y = H * 0.82 - h;
-      if (wrap.current) wrap.current.style.transform = `translate(${x}px, ${y}px)`;
+      if (wrap.current) wrap.current.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
       if (flip.current) flip.current.style.transform = `scaleX(${facing})`;
 
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - H);
@@ -215,7 +201,7 @@ export default function PixelRobot() {
               bubble === 'end' ? 'right-0' : 'left-0'
             }`}
           >
-            {bubble === 'start' ? 'Beep boop! Scroll and I’ll walk you through.' : 'Mission complete! Now say hi.'}
+            {bubble === 'start' ? 'Beep boop! Welcome to Namrata’s portfolio.' : 'Mission complete! Now say hi.'}
           </motion.div>
         )}
       </AnimatePresence>
