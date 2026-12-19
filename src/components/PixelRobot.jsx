@@ -118,7 +118,7 @@ export default function PixelRobot() {
     const width = () => (window.innerWidth < 640 ? 64 : 88);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const SPEED = 0.05; // px per ms (~50 px/s): a slow, calm walk
-    const PAUSE = 900; // ms it stands at each edge before turning around
+    const PAUSE = 600; // ms it waits off screen before turning around
     let x = 12;
     let dir = 1;
     let pause = 0;
@@ -134,10 +134,11 @@ export default function PixelRobot() {
       const H = window.innerHeight;
       const w = width();
       const h = w * (20 / 16);
-      const left = 12;
-      const right = W - w - 84; // stops before the back-to-top button
+      // edge to edge: it walks right off one side of the screen, turns, and walks back in
+      const left = -w - 8;
+      const right = W + 8;
 
-      // Walks on its own, all the way across the screen and back, pausing at each end.
+      // Walks on its own, all the way across the screen and back.
       let moving = false;
       if (!reduce) {
         if (pause > 0) {
