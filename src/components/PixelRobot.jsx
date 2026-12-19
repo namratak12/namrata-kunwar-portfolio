@@ -80,7 +80,7 @@ function Pixels({ rows, y0 = 0 }) {
 
 function Sprite({ frame, blink }) {
   const head = blink ? [...HEAD.slice(0, 6), ...BLINK, ...HEAD.slice(8)] : HEAD;
-  const f = FRAMES[frame];
+  const f = FRAMES[frame] ?? FRAMES[0];
   return (
     <>
       <Pixels rows={head} />
@@ -128,7 +128,8 @@ export default function PixelRobot() {
     let shown = -1;
 
     const tick = (now) => {
-      const dt = Math.min(48, now - lastT) || 16;
+      // the first frame's timestamp can be slightly earlier than lastT, so never let time run backwards
+      const dt = Math.min(48, Math.max(0, now - lastT));
       lastT = now;
       const W = window.innerWidth;
       const H = window.innerHeight;
@@ -161,7 +162,7 @@ export default function PixelRobot() {
 
       // legs step in time with the distance walked, so the feet never slide
       const stride = w * 0.09; // px walked per sprite frame
-      const next = moving ? [1, 2, 3, 2][Math.floor(travelled / stride) % 4] : 0;
+      const next = moving ? [1, 2, 3, 2][Math.max(0, Math.floor(travelled / stride)) % 4] : 0;
       if (next !== shown) {
         shown = next;
         setFrame(next);
