@@ -199,7 +199,7 @@ export default function PixelRobot() {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0, transition: { delay: bubble === 'start' ? 2 : 0.2, duration: 0.25 } }}
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
-            className={`pixel-bubble absolute bottom-full mb-2 w-max max-w-[12rem] px-3 py-2 font-mono text-[11px] leading-snug text-ink sm:text-xs ${
+            className={`pixel-bubble absolute bottom-full mb-2 w-max max-w-[12rem] px-3 py-2 font-mono text-[11px] leading-snug text-black sm:text-xs ${
               bubble === 'end' ? 'right-0' : 'left-0'
             }`}
           >
