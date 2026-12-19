@@ -35,6 +35,7 @@ My personal portfolio website. I'm a Computer Engineering student from Nepal and
 
 ## Features
 
+- A little pixel robot that walks across the screen, blinks, and says hello
 - Light and dark themes (your choice is remembered)
 - Responsive layout for phones, tablets, and desktops
 - Gentle scroll animations that turn off for visitors who prefer reduced motion
@@ -63,6 +64,7 @@ public/                  profile photo, favicon, robots.txt
 src/
   data/portfolio.js      all text, links, and skills
   components/            one file per section (Hero, About, Skills, Contact…)
+                         and PixelRobot.jsx, the walking robot
   hooks/                 theme and active-section helpers
   lib/icons.jsx          GitHub and LinkedIn icons
   index.css              colours, fonts, and shared styles
