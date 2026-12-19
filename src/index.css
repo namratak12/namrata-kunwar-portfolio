@@ -125,3 +125,14 @@
   background-image: radial-gradient(var(--grid) 1.2px, transparent 1.2px);
   background-size: 28px 28px;
 }
+
+/* ---------- Pixel robot speech bubble ---------- */
+.pixel-bubble {
+  background: #fff;
+  box-shadow:
+    0 -3px 0 0 #3b3350,
+    0 3px 0 0 #3b3350,
+    -3px 0 0 0 #3b3350,
+    3px 0 0 0 #3b3350,
+    6px 6px 0 0 rgb(110 79 122 / 0.3);
+}

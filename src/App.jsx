@@ -8,6 +8,7 @@ import Internship from './components/Internship.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import BackToTop from './components/BackToTop.jsx';
+import PixelRobot from './components/PixelRobot.jsx';
 import { ToastProvider } from './components/Toast.jsx';
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
         </main>
         <Footer />
         <BackToTop />
+        <PixelRobot />
       </ToastProvider>
     </MotionConfig>
   );
