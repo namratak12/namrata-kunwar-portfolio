@@ -93,6 +93,16 @@ function Sprite({ frame, blink }) {
   );
 }
 
+// What the robot says each time it is clicked (in this order, then it starts over).
+const CLICK_LINES = [
+  'Beep! I’m Namrata’s helper bot.',
+  'Fun fact: Namrata is from Nepal.',
+  'Namrata’s favourite tool? Python!',
+  'Namrata turns ideas into code.',
+  'Boop! That tickles.',
+  'Want to say hi? Press “Contact Me”.',
+];
+
 export default function PixelRobot() {
   const wrap = useRef(null);
   const flip = useRef(null);
@@ -101,6 +111,23 @@ export default function PixelRobot() {
   const [frame, setFrame] = useState(0);
   const [blink, setBlink] = useState(false);
   const [bubble, setBubble] = useState('start'); // 'start' | 'end' | ''
+  const [said, setSaid] = useState(null); // { text, id } after a click
+  const lineIndex = useRef(0);
+  const talkUntil = useRef(0); // it stops walking while it talks
+  const hopUntil = useRef(0);
+  const sayTimer = useRef();
+
+  const onClick = () => {
+    const text = CLICK_LINES[lineIndex.current % CLICK_LINES.length];
+    lineIndex.current += 1;
+    setSaid({ text, id: lineIndex.current });
+    const now = performance.now();
+    talkUntil.current = now + 3200;
+    hopUntil.current = now + 260;
+    clearTimeout(sayTimer.current);
+    sayTimer.current = setTimeout(() => setSaid(null), 3200);
+  };
+  useEffect(() => () => clearTimeout(sayTimer.current), []);
 
   // blink every few seconds
   useEffect(() => {
@@ -141,7 +168,7 @@ export default function PixelRobot() {
 
       // Walks on its own, all the way across the screen and back.
       let moving = false;
-      if (!reduce) {
+      if (!reduce && now >= talkUntil.current) {
         if (pause > 0) {
           pause -= dt;
           if (pause <= 0) dir = -dir; // turn around after the pause
@@ -170,7 +197,8 @@ export default function PixelRobot() {
 
       // a one-pixel bounce on the passing frame
       const px = w / 16;
-      if (bodyRef.current) bodyRef.current.style.transform = `translateY(${next === 2 ? -px : 0}px)`;
+      const hop = now < hopUntil.current ? -px * 4 : 0; // a little jump when clicked
+      if (bodyRef.current) bodyRef.current.style.transform = `translateY(${(next === 2 ? -px : 0) + hop}px)`;
       if (dust.current) dust.current.style.opacity = '0';
       const facing = dir;
 
@@ -189,28 +217,35 @@ export default function PixelRobot() {
   return (
     <div
       ref={wrap}
-      aria-hidden="true"
       className="pointer-events-none fixed left-0 top-0 z-30 w-16 will-change-transform sm:w-[88px]"
     >
       <AnimatePresence>
-        {bubble && (
+        {(said || bubble) && (
           <motion.div
-            key={bubble}
+            key={said ? `said-${said.id}` : bubble}
+            role="status"
             initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0, transition: { delay: bubble === 'start' ? 2 : 0.2, duration: 0.25 } }}
+            animate={{ opacity: 1, y: 0, transition: { delay: !said && bubble === 'start' ? 2 : 0, duration: 0.2 } }}
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
             className={`pixel-bubble absolute bottom-full mb-2 w-max max-w-[12rem] px-3 py-2 font-mono text-[11px] leading-snug text-black sm:text-xs ${
-              bubble === 'end' ? 'right-0' : 'left-0'
+              !said && bubble === 'end' ? 'right-0' : 'left-0'
             }`}
           >
-            {bubble === 'start' ? 'Beep boop! Welcome to Namrata’s portfolio.' : 'Mission complete! Now say hi.'}
+            {said ? said.text : bubble === 'start' ? 'Beep boop! Welcome to Namrata’s portfolio. Click me!' : 'Mission complete! Now say hi.'}
           </motion.div>
         )}
       </AnimatePresence>
 
       <div ref={flip}>
-        <div ref={bodyRef} className="relative">
-          <svg viewBox="0 0 16 20" shapeRendering="crispEdges" className="w-full">
+        <button
+          ref={bodyRef}
+          type="button"
+          onClick={onClick}
+          aria-label="Talk to the robot"
+          title="Click me!"
+          className="pointer-events-auto relative block w-full cursor-pointer"
+        >
+          <svg viewBox="0 0 16 20" shapeRendering="crispEdges" className="w-full" aria-hidden="true">
             <Sprite frame={frame} blink={blink} />
           </svg>
           {/* pixel dust when running */}
@@ -219,10 +254,10 @@ export default function PixelRobot() {
             <span className="size-1.5 bg-[#ffd6ea]" />
             <span className="size-1 bg-[#d3f3e6]" />
           </div>
-        </div>
+        </button>
       </div>
       {/* pixel shadow */}
-      <div className="mx-auto mt-0.5 h-1.5 w-3/5 bg-ink/10" />
+      <div aria-hidden="true" className="mx-auto mt-0.5 h-1.5 w-3/5 bg-ink/10" />
     </div>
   );
 }
