@@ -12,7 +12,7 @@ export const personal = {
   initials: 'NK',
   title: 'Aspiring Software Developer',
   location: 'Nepal',
-  availability: 'Open to internships', // set to '' to hide
+  availability: '', // set to '' to hide
   headline: 'Turning Curiosity Into Code and Ideas Into Possibilities.',
 
   // PHOTO: public/profile.jpg — replace that file to change it. Set to '' to hide the photo.

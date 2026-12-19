@@ -2,7 +2,7 @@
 
 **Turning curiosity into code and ideas into possibilities.**
 
-My personal portfolio website. I'm a Computer Engineering student from Nepal and an aspiring software developer, currently open to internships.
+My personal portfolio website. I'm a Computer Engineering student from Nepal and an aspiring software developer.
 
 🔗 **Live site:** [namrata-kunwar-portfolio.vercel.app](https://namrata-kunwar-portfolio.vercel.app)
 
@@ -14,7 +14,6 @@ My personal portfolio website. I'm a Computer Engineering student from Nepal and
 
 - 🎓 Computer Engineering student
 - 💻 Interested in software development, web development, and AI / machine learning
-- 🌱 Open to internships in software and web development
 - 📍 Nepal
 
 ## Skills
