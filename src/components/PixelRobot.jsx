@@ -97,7 +97,6 @@ function Sprite({ frame, blink }) {
 const CLICK_LINES = [
   'Beep! I’m Namrata’s helper bot.',
   'Fun fact: Namrata is from Nepal.',
-  'Namrata’s favourite tool? Python!',
   'Namrata turns ideas into code.',
   'Boop! That tickles.',
   'Want to say hi? Press “Contact Me”.',
