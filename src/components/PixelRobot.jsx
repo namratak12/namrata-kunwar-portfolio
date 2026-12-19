@@ -112,7 +112,7 @@ export default function PixelRobot() {
   const [bubble, setBubble] = useState('start'); // 'start' | 'end' | ''
   const [said, setSaid] = useState(null); // { text, id } after a click
   const lineIndex = useRef(0);
-  const talkUntil = useRef(0); // it stops walking while it talks
+  const talkUntil = useRef(0); // it stops briefly when clicked
   const hopUntil = useRef(0);
   const sayTimer = useRef();
 
@@ -121,7 +121,7 @@ export default function PixelRobot() {
     lineIndex.current += 1;
     setSaid({ text, id: lineIndex.current });
     const now = performance.now();
-    talkUntil.current = now + 3200;
+    talkUntil.current = now + 700; // only a short stop, then it keeps walking while it talks
     hopUntil.current = now + 260;
     clearTimeout(sayTimer.current);
     sayTimer.current = setTimeout(() => setSaid(null), 3200);
