@@ -1,17 +1,17 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Award } from 'lucide-react';
-import { certifications, internship } from '../data/portfolio.js';
+import { certifications, goals } from '../data/portfolio.js';
 import { Icon } from '../lib/icons.jsx';
 import Reveal from './Reveal.jsx';
 import SectionHeading from './SectionHeading.jsx';
 
-export default function Internship() {
+export default function Goals() {
   return (
-    <section id="internship" aria-labelledby="internship-title" className="section border-t border-line">
+    <section id="goals" aria-labelledby="goals-title" className="section border-t border-line">
       <div className="container-x">
         <SectionHeading
-          id="internship-title"
-          eyebrow="Internship"
+          id="goals-title"
+          eyebrow="Goals"
           title={
             <>
               Ready to <span className="italic text-accent">contribute.</span>
@@ -21,7 +21,7 @@ export default function Internship() {
 
         <Reveal className="mb-12 flex flex-wrap items-center gap-3">
           <span className="mr-1 text-sm text-muted">Looking for</span>
-          {internship.roles.map((r) => (
+          {goals.roles.map((r) => (
             <span
               key={r}
               className="rounded-full border border-accent/40 bg-accent-soft px-4 py-2 text-sm font-semibold text-accent"
@@ -32,7 +32,7 @@ export default function Internship() {
         </Reveal>
 
         <ul className="grid gap-4 md:grid-cols-3">
-          {internship.strengths.map((s, i) => (
+          {goals.strengths.map((s, i) => (
             <motion.li
               key={s.title}
               initial={{ opacity: 0, y: 12 }}

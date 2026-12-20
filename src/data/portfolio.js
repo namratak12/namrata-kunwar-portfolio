@@ -57,8 +57,8 @@ export const interests = [
   { title: 'Emerging Technologies', icon: 'Sparkles' },
 ];
 
-/** INTERNSHIP — the roles you're looking for and what you bring */
-export const internship = {
+/** GOALS — the areas you want to work in and what you bring */
+export const goals = {
   roles: ['Software Development', 'Web Development', 'AI / Machine Learning'],
   strengths: [
     { icon: 'Cpu', title: 'Engineering foundation', text: 'Computer Engineering background, from hardware to code.' },
@@ -76,7 +76,7 @@ export const certifications = [];
 export const navLinks = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
-  { id: 'internship', label: 'Internship' },
+  { id: 'goals', label: 'Goals' },
   { id: 'contact', label: 'Contact' },
 ];
 

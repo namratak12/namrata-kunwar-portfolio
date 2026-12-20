@@ -39,7 +39,7 @@ My personal portfolio website. I'm a Computer Engineering student from Nepal and
 - Light and dark themes (your choice is remembered)
 - Responsive layout for phones, tablets, and desktops
 - Gentle scroll animations that turn off for visitors who prefer reduced motion
-- Sections: About, Skills, Interests, Internship, and Contact
+- Sections: About, Skills, Interests, Goals, and Contact
 - One-click email and copy-email button
 - SEO tags for search engines and link previews
 
