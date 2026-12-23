@@ -12,7 +12,7 @@ export default function Interests() {
             What keeps me <span className="italic text-accent">curious.</span>
           </h2>
           <p className="mt-5 max-w-sm leading-relaxed text-muted">
-            The areas I keep reading about, building in, and want to grow into.
+            The areas I want to learn more about.
           </p>
         </Reveal>
 

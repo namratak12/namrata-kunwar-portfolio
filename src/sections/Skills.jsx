@@ -18,7 +18,7 @@ export default function Skills() {
           eyebrow="Skills"
           title={
             <>
-              My <span className="italic text-accent">toolkit.</span>
+              What I’m <span className="italic text-accent">learning.</span>
             </>
           }
         />

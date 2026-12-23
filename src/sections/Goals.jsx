@@ -14,13 +14,13 @@ export default function Goals() {
           eyebrow="Goals"
           title={
             <>
-              Ready to <span className="italic text-accent">contribute.</span>
+              What I’m <span className="italic text-accent">working on.</span>
             </>
           }
         />
 
         <ul className="grid gap-4 md:grid-cols-3">
-          {goals.strengths.map((s, i) => (
+          {goals.learning.map((s, i) => (
             <motion.li
               key={s.title}
               initial={{ opacity: 0, y: 12 }}
@@ -69,7 +69,7 @@ export default function Goals() {
 
         <Reveal className="mt-12">
           <a href="#contact" className="btn-primary group !px-6 !py-3">
-            Let’s work together
+            Say hi
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </a>
         </Reveal>

@@ -10,11 +10,11 @@ My personal portfolio website. I'm a Computer Engineering student from Nepal and
 - Interested in software development, web development and AI / machine learning
 - From Nepal
 
-## Skills
+## What I'm learning
 
 | Area | Skills |
 |---|---|
-| Languages | Python, C, C++, JavaScript, SQL |
+| Languages | Python, C, C++, JavaScript |
 | Web | HTML, CSS, Tailwind CSS, Django |
 | Tools | Git, GitHub |
 

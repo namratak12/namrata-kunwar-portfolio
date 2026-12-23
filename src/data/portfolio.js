@@ -42,7 +42,6 @@ export const skills = [
   { name: 'Django', group: 'Web', icon: 'Layers' },
   { name: 'Git', group: 'Tools', icon: 'Wrench' },
   { name: 'GitHub', group: 'Tools', icon: 'Wrench' },
-  { name: 'SQL', group: 'Languages', icon: 'Database' },
 ];
 
 // interests
@@ -57,10 +56,11 @@ export const interests = [
 
 // goals
 export const goals = {
-  strengths: [
-    { icon: 'Cpu', title: 'Engineering foundation', text: 'Computer Engineering background, from hardware to code.' },
-    { icon: 'Puzzle', title: 'Problem solver', text: 'I break problems down and work through them step by step.' },
-    { icon: 'Sparkles', title: 'Quick to adapt', text: 'Eager to pick up new tools and contribute to a real team.' },
+  // what I'm working on right now
+  learning: [
+    { icon: 'Code2', title: 'Stronger basics', text: 'Practising Python, C and C++ until the basics feel easy.' },
+    { icon: 'Globe', title: 'Web development', text: 'Learning HTML, CSS and JavaScript by building small pages like this one.' },
+    { icon: 'Brain', title: 'AI & machine learning', text: 'Reading about it and trying small examples to see how it works.' },
   ],
 };
 
