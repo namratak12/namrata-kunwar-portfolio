@@ -5,7 +5,7 @@ import { personal, skills } from '../data/portfolio.js';
 import SocialLinks from '../components/SocialLinks.jsx';
 
 // these words get the italic accent
-const ACCENT_WORDS = ['Code', 'Possibilities.'];
+const ACCENT_WORDS = ['Namrata.'];
 // first 5 skills under the headline
 const TOP_SKILLS = skills.slice(0, 5).map((s) => s.name);
 

@@ -7,7 +7,7 @@ export const personal = {
   title: 'Aspiring Software Developer',
   location: 'Nepal',
   availability: '', // empty = hidden
-  headline: 'Turning Curiosity Into Code and Ideas Into Possibilities.',
+  headline: 'Hi, I’m Namrata. I’m learning to build software.',
 
   // photo is in public/, empty = no photo
   photo: 'profile.jpg',
@@ -20,7 +20,7 @@ export const personal = {
 };
 
 export const about = {
-  statement: 'I’m a Computer Engineering student from Nepal who enjoys learning how software works.',
+  statement: 'I’m a Computer Engineering student who enjoys learning how software works.',
   // profile card next to the sentence
   profile: [
     { label: 'Studying', value: 'Computer Engineering' },
