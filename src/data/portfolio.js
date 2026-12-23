@@ -20,11 +20,7 @@ export const personal = {
 };
 
 export const about = {
-  statement: 'I’m a Computer Engineering student from Nepal, still learning and building one small project at a time.',
-  text: [
-    'Right now I’m getting better at Python, C and C++, and learning the basics of web development with HTML, CSS and JavaScript.',
-    'I like understanding how things work before I use them. I’m also curious about AI and machine learning and want to learn more about them.',
-  ],
+  statement: 'I’m a Computer Engineering student from Nepal who enjoys learning how software works.',
   // profile card next to the sentence
   profile: [
     { label: 'Studying', value: 'Computer Engineering' },
@@ -61,7 +57,6 @@ export const interests = [
 
 // goals
 export const goals = {
-  roles: ['Software Development', 'Web Development', 'AI / Machine Learning'],
   strengths: [
     { icon: 'Cpu', title: 'Engineering foundation', text: 'Computer Engineering background, from hardware to code.' },
     { icon: 'Puzzle', title: 'Problem solver', text: 'I break problems down and work through them step by step.' },

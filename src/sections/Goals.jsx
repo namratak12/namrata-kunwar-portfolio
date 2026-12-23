@@ -19,18 +19,6 @@ export default function Goals() {
           }
         />
 
-        <Reveal className="mb-12 flex flex-wrap items-center gap-3">
-          <span className="mr-1 text-sm text-muted">Looking for</span>
-          {goals.roles.map((r) => (
-            <span
-              key={r}
-              className="rounded-full border border-accent/40 bg-accent-soft px-4 py-2 text-sm font-semibold text-accent"
-            >
-              {r}
-            </span>
-          ))}
-        </Reveal>
-
         <ul className="grid gap-4 md:grid-cols-3">
           {goals.strengths.map((s, i) => (
             <motion.li
