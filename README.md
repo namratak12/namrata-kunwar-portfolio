@@ -2,6 +2,8 @@
 
 My personal portfolio website. I'm a Computer Engineering student from Nepal and I want to become a software developer.
 
+Live: https://namrata-kunwar-portfolio.vercel.app
+
 ![Screenshot of the portfolio](docs/screenshot.png)
 
 ## About me
