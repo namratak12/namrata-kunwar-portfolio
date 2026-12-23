@@ -1,3 +1,4 @@
+// Works out which section is on screen, so the menu can highlight it.
 import { useEffect, useState } from 'react';
 
 /** Returns the id of the section currently in view. */

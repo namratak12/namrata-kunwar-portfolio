@@ -1,5 +1,6 @@
+// Footer: name, tagline, links and copyright at the very bottom.
 import { navLinks, personal, site } from '../data/portfolio.js';
-import SocialLinks from './SocialLinks.jsx';
+import SocialLinks from '../components/SocialLinks.jsx';
 
 export default function Footer() {
   const year = new Date().getFullYear();

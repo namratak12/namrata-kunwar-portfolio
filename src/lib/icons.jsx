@@ -1,3 +1,4 @@
+// Icon list used by data/portfolio.js, plus the GitHub and LinkedIn logos.
 import { Brain, Circle, Code2, Cpu, Database, Globe, Layers, Puzzle, Sparkles, Terminal, Wrench } from 'lucide-react';
 
 /**

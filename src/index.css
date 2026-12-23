@@ -1,3 +1,4 @@
+/* Colours (light and dark), fonts, and shared styles like buttons and cards. */
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));

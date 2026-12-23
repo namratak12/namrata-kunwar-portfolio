@@ -1,8 +1,9 @@
+// Contact: the "Let’s talk" section with email (click to copy) and links.
 import { Copy, MapPin, Phone } from 'lucide-react';
 import { personal } from '../data/portfolio.js';
-import Reveal from './Reveal.jsx';
-import SocialLinks, { emailHref } from './SocialLinks.jsx';
-import { useToast } from './Toast.jsx';
+import Reveal from '../components/Reveal.jsx';
+import SocialLinks, { emailHref } from '../components/SocialLinks.jsx';
+import { useToast } from '../components/Toast.jsx';
 
 export default function Contact() {
   const toast = useToast();

@@ -1,3 +1,4 @@
+// Helper: fades a block in when it scrolls into view.
 import { motion } from 'framer-motion';
 
 /** Gently fades its children into view once, on scroll. */

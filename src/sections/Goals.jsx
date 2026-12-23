@@ -1,9 +1,10 @@
+// Goals: areas you want to work in, your strengths and certifications.
 import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Award } from 'lucide-react';
 import { certifications, goals } from '../data/portfolio.js';
 import { Icon } from '../lib/icons.jsx';
-import Reveal from './Reveal.jsx';
-import SectionHeading from './SectionHeading.jsx';
+import Reveal from '../components/Reveal.jsx';
+import SectionHeading from '../components/SectionHeading.jsx';
 
 export default function Goals() {
   return (

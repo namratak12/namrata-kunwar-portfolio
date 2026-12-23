@@ -35,7 +35,7 @@ My personal portfolio website. I'm a Computer Engineering student from Nepal and
 
 ## Features
 
-- A little pixel robot that walks across the screen, blinks, and says hello
+- A little pixel robot that walks across the screen, blinks, and talks when clicked
 - Light and dark themes (your choice is remembered)
 - Responsive layout for phones, tablets, and desktops
 - Gentle scroll animations that turn off for visitors who prefer reduced motion
@@ -58,19 +58,49 @@ Then open http://localhost:5173 in your browser.
 
 ## Project structure
 
+Every file starts with a one-line comment saying what it does.
+
 ```
-index.html               page title and SEO tags
-public/                  profile photo, favicon, robots.txt
+index.html                 page title and SEO tags
+public/                    files served as-is
+  profile.jpg              your photo (replace this file to change it)
+  favicon.svg              the little icon in the browser tab
+  robots.txt               note for search engines
+docs/screenshot.png        the picture at the top of this README
 src/
-  data/portfolio.js      all text, links, and skills
-  components/            one file per section (Hero, About, Skills, Contact…)
-                         and PixelRobot.jsx, the walking robot
-  hooks/                 theme and active-section helpers
-  lib/icons.jsx          GitHub and LinkedIn icons
-  index.css              colours, fonts, and shared styles
+  data/portfolio.js        ALL the text, links and skills: edit this to update the site
+  App.jsx                  the whole page, top to bottom (section order)
+  main.jsx                 starting point: loads fonts and styles
+  index.css                colours (light and dark), fonts, shared styles
+  sections/                one file per part of the page, in page order
+    Navbar.jsx             top bar and mobile menu
+    Hero.jsx               first screen: photo, name, headline
+    About.jsx              about sentence and profile card
+    Skills.jsx             Languages / Web / Tools columns
+    Interests.jsx          "What keeps me curious" tiles
+    Goals.jsx              areas, strengths, certifications
+    Contact.jsx            "Let's talk", email and links
+    Footer.jsx             bottom of the page
+  components/              small pieces used by the sections
+    PixelRobot.jsx         the walking, talking robot
+    BackToTop.jsx          scroll-to-top button
+    SocialLinks.jsx        GitHub / email / LinkedIn buttons
+    SectionHeading.jsx     label + heading at the top of a section
+    Reveal.jsx             fade-in on scroll
+    Toast.jsx              small pop-up message
+  hooks/                   light/dark mode and "which section is on screen"
+  lib/icons.jsx            icon list, plus GitHub and LinkedIn logos
 ```
 
-All the site's content lives in `src/data/portfolio.js`. Edit that file to update the site.
+### Where do I change…
+
+| I want to change… | Open |
+|---|---|
+| Any text, skill, interest, email or link | `src/data/portfolio.js` |
+| My photo | replace `public/profile.jpg` |
+| Colours | top of `src/index.css` |
+| What the robot says | `CLICK_LINES` in `src/components/PixelRobot.jsx` |
+| The order of sections | `src/App.jsx` |
 
 ## Contact
 

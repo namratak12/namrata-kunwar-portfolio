@@ -1,8 +1,9 @@
+// First screen: photo, name, headline, top skills and the Contact Me button.
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { personal, skills } from '../data/portfolio.js';
-import SocialLinks from './SocialLinks.jsx';
+import SocialLinks from '../components/SocialLinks.jsx';
 
 // Words from the headline (data/portfolio.js) shown in the accent italic.
 const ACCENT_WORDS = ['Code', 'Possibilities.'];

@@ -1,3 +1,4 @@
+// Top bar: name, menu links, dark-mode button and the mobile menu.
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Moon, Sun, X } from 'lucide-react';

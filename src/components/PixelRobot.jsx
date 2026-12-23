@@ -1,3 +1,4 @@
+// The pixel robot that walks across the screen and talks when clicked. Its lines are in CLICK_LINES.
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 

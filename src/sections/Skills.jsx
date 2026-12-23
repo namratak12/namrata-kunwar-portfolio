@@ -1,7 +1,8 @@
-import Reveal from './Reveal.jsx';
+// Skills: the Languages / Web / Tools columns.
+import Reveal from '../components/Reveal.jsx';
 import { skills } from '../data/portfolio.js';
 import { Icon } from '../lib/icons.jsx';
-import SectionHeading from './SectionHeading.jsx';
+import SectionHeading from '../components/SectionHeading.jsx';
 
 // Skills sorted into columns by their group (data/portfolio.js), in the order groups first appear.
 const GROUPS = [...new Set(skills.map((s) => s.group ?? 'Other'))].map((g) => ({

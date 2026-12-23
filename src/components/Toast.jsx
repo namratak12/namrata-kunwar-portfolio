@@ -1,3 +1,4 @@
+// Helper: the small pop-up message (e.g. "Email copied").
 import { createContext, useCallback, useContext, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Info } from 'lucide-react';

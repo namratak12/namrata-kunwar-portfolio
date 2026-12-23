@@ -1,5 +1,6 @@
+// About me: the big sentence and the profile card next to it.
 import { about, personal } from '../data/portfolio.js';
-import Reveal from './Reveal.jsx';
+import Reveal from '../components/Reveal.jsx';
 
 export default function About() {
   return (

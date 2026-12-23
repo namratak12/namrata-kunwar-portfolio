@@ -1,3 +1,4 @@
+// Helper: the GitHub / email / LinkedIn icon buttons.
 import { Mail } from 'lucide-react';
 import { personal } from '../data/portfolio.js';
 import { GithubIcon, LinkedinIcon } from '../lib/icons.jsx';

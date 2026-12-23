@@ -1,3 +1,4 @@
+// Remembers light / dark mode.
 import { useCallback, useEffect, useState } from 'react';
 
 const getInitial = () =>

@@ -1,3 +1,4 @@
+// Starting point: loads the fonts and styles, then puts <App /> on the page. You rarely need to touch this.
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 // Self-hosted fonts (no external requests)
