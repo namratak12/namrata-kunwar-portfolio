@@ -7,7 +7,7 @@ export const personal = {
   title: 'Aspiring Software Developer',
   location: 'Nepal',
   availability: '', // empty = hidden
-  headline: 'Hi, I’m Namrata. I’m learning to build software.',
+  headline: 'Turning Curiosity Into Code and Ideas Into Possibilities.',
 
   // photo is in public/, empty = no photo
   photo: 'profile.jpg',
