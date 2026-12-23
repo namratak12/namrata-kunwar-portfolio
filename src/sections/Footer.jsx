@@ -1,4 +1,3 @@
-// Footer: name, tagline, links and copyright at the very bottom.
 import { navLinks, personal, site } from '../data/portfolio.js';
 import SocialLinks from '../components/SocialLinks.jsx';
 

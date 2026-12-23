@@ -1,4 +1,3 @@
-// Top bar: name, menu links, dark-mode button and the mobile menu.
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Moon, Sun, X } from 'lucide-react';
@@ -46,7 +45,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Lock page scroll and allow Escape while the mobile menu is open
+  // no scrolling behind the mobile menu, Esc closes it
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     const onKey = (e) => e.key === 'Escape' && setOpen(false);

@@ -1,4 +1,3 @@
-// Interests: the "What keeps me curious" tiles.
 import { interests } from '../data/portfolio.js';
 import { Icon } from '../lib/icons.jsx';
 import Reveal from '../components/Reveal.jsx';

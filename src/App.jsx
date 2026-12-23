@@ -1,4 +1,3 @@
-// The whole page, top to bottom. Change the order of sections here.
 import { MotionConfig } from 'framer-motion';
 import Navbar from './sections/Navbar.jsx';
 import Hero from './sections/Hero.jsx';

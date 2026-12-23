@@ -1,10 +1,4 @@
-/**
- * ============================================================
- *  PORTFOLIO CONTENT — edit this file to update the whole site.
- * ============================================================
- *  Text inside quotes '…' is what shows on the website.
- *  Change the text, keep the quotes and the comma after them.
- */
+// All the text on the site lives here, so I only have to edit one file.
 
 export const personal = {
   name: 'Namrata Kunwar',
@@ -12,24 +6,23 @@ export const personal = {
   initials: 'NK',
   title: 'Aspiring Software Developer',
   location: 'Nepal',
-  availability: '', // set to '' to hide
+  availability: '', // empty = hidden
   headline: 'Turning Curiosity Into Code and Ideas Into Possibilities.',
 
-  // PHOTO: public/profile.jpg — replace that file to change it. Set to '' to hide the photo.
+  // photo is in public/, empty = no photo
   photo: 'profile.jpg',
 
-  // ✏️ YOUR DETAILS — replace these
+  // contact
   email: 'namratakunwar91@gmail.com',
-  phone: '', // optional, e.g. '+977 98XXXXXXXX' — leave '' to hide
+  phone: '', // empty = hidden
   github: 'https://github.com/namratak12',
-  linkedin: '', // leave '' to hide the LinkedIn icon
+  linkedin: '', // empty = hidden
 };
 
 export const about = {
-  // One sentence, shown large.
   statement:
     'I’m a Computer Engineering student who loves figuring out how things work — and turning ideas into clean, useful software.',
-  // The short profile card next to it. label: value
+  // profile card next to the sentence
   profile: [
     { label: 'Studying', value: 'Computer Engineering' },
     { label: 'Based in', value: 'Nepal' },
@@ -38,11 +31,7 @@ export const about = {
   ],
 };
 
-/**
- * SKILLS — add or remove freely.
- * group: Languages, Web or Tools (any new group name makes a new column)
- * icon: Code2, Globe, Layers, Wrench, Database
- */
+// group = which column it goes in, icon names are in lib/icons.jsx
 export const skills = [
   { name: 'Python', group: 'Languages', icon: 'Code2' },
   { name: 'C', group: 'Languages', icon: 'Code2' },
@@ -57,7 +46,7 @@ export const skills = [
   { name: 'SQL', group: 'Languages', icon: 'Database' },
 ];
 
-/** INTERESTS — shown as a grid of tiles */
+// interests
 export const interests = [
   { title: 'Software Development', icon: 'Terminal' },
   { title: 'Web Development', icon: 'Globe' },
@@ -67,7 +56,7 @@ export const interests = [
   { title: 'Emerging Technologies', icon: 'Sparkles' },
 ];
 
-/** GOALS — the areas you want to work in and what you bring */
+// goals
 export const goals = {
   roles: ['Software Development', 'Web Development', 'AI / Machine Learning'],
   strengths: [
@@ -77,10 +66,7 @@ export const goals = {
   ],
 };
 
-/**
- * CERTIFICATIONS — hidden while empty. Add entries like:
- * { title: 'Certificate name', issuer: 'Issuer', date: 'Mar 2027', url: 'https://…' },
- */
+// certifications: { title, issuer, date, url } (section hides when empty)
 export const certifications = [];
 
 export const navLinks = [

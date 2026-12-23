@@ -1,10 +1,6 @@
-// Icon list used by data/portfolio.js, plus the GitHub and LinkedIn logos.
 import { Brain, Circle, Code2, Cpu, Database, Globe, Layers, Puzzle, Sparkles, Terminal, Wrench } from 'lucide-react';
 
-/**
- * Icons that can be referenced by name in data/portfolio.js.
- * To use another Lucide icon, import it above and add it here.
- */
+// icons used by name in portfolio.js
 const ICONS = { Brain, Code2, Cpu, Database, Globe, Layers, Puzzle, Sparkles, Terminal, Wrench };
 
 export function Icon({ name, ...props }) {
@@ -12,7 +8,7 @@ export function Icon({ name, ...props }) {
   return <Cmp aria-hidden="true" {...props} />;
 }
 
-/* Brand icons (Lucide no longer ships brand logos) */
+// lucide doesn't have brand logos anymore
 export function GithubIcon({ size = 18, ...props }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>

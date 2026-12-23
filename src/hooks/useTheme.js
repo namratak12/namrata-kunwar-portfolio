@@ -1,4 +1,3 @@
-// Remembers light / dark mode.
 import { useCallback, useEffect, useState } from 'react';
 
 const getInitial = () =>
@@ -12,7 +11,7 @@ export default function useTheme() {
     try {
       localStorage.setItem('theme', theme);
     } catch {
-      /* storage unavailable — theme still works for this visit */
+      /* no localStorage, ignore */
     }
   }, [theme]);
 

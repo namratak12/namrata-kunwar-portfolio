@@ -1,14 +1,9 @@
-// The pixel robot that walks across the screen and talks when clicked. Its lines are in CLICK_LINES.
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 /*
- * A little pixel-art robot that walks across the screen as you scroll.
- * Every ~1.4 screens of scrolling it crosses from one side to the other, then turns
- * and walks back. The walk is a real 4-frame sprite cycle that advances with the
- * distance it covers, so its feet always match its speed. Scroll fast and it runs.
- *
- * Sprites are 16 × 20 pixels. Letters are colours (see PALETTE); '.' is empty.
+ * Pixel robot that walks across the screen and back, and talks when you click it.
+ * Sprite is 16x20, each letter is a colour from PALETTE, '.' is empty.
  */
 const PALETTE = {
   K: '#3b3350', // outline
@@ -86,7 +81,7 @@ function Sprite({ frame, blink }) {
     <>
       <Pixels rows={head} />
       <Pixels rows={f.legs} y0={17} />
-      {/* front arm: a 1-pixel-wide limb with an outline hand */}
+      {/* front arm */}
       {f.arm.map(([x, y], i) => (
         <rect key={i} x={x} y={y} width="1.02" height="1.02" fill={i === 2 ? PALETTE.K : PALETTE.L} />
       ))}
@@ -94,7 +89,7 @@ function Sprite({ frame, blink }) {
   );
 }
 
-// What the robot says each time it is clicked (in this order, then it starts over).
+// what it says on click, in order
 const CLICK_LINES = [
   'Beep! I’m Namrata’s helper bot.',
   'Fun fact: Namrata is from Nepal.',
@@ -144,7 +139,7 @@ export default function PixelRobot() {
   useEffect(() => {
     const width = () => (window.innerWidth < 640 ? 64 : 88);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const SPEED = 0.05; // px per ms (~50 px/s): a slow, calm walk
+    const SPEED = 0.05; // px per ms
     const PAUSE = 600; // ms it waits off screen before turning around
     let x = 12;
     let dir = 1;
@@ -155,18 +150,17 @@ export default function PixelRobot() {
     let shown = -1;
 
     const tick = (now) => {
-      // the first frame's timestamp can be slightly earlier than lastT, so never let time run backwards
+      // first frame's time can be before lastT, don't go negative
       const dt = Math.min(48, Math.max(0, now - lastT));
       lastT = now;
       const W = window.innerWidth;
       const H = window.innerHeight;
       const w = width();
       const h = w * (20 / 16);
-      // edge to edge: it walks right off one side of the screen, turns, and walks back in
       const left = -w - 8;
       const right = W + 8;
 
-      // Walks on its own, all the way across the screen and back.
+      // walk off one edge, turn, come back
       let moving = false;
       if (!reduce && now >= talkUntil.current) {
         if (pause > 0) {
@@ -187,7 +181,7 @@ export default function PixelRobot() {
       }
       x = Math.min(Math.max(x, left), Math.max(left, right));
 
-      // legs step in time with the distance walked, so the feet never slide
+      // step with distance so feet don't slide
       const stride = w * 0.09; // px walked per sprite frame
       const next = moving ? [1, 2, 3, 2][Math.max(0, Math.floor(travelled / stride)) % 4] : 0;
       if (next !== shown) {

@@ -1,9 +1,8 @@
-// Helper: the GitHub / email / LinkedIn icon buttons.
 import { Mail } from 'lucide-react';
 import { personal } from '../data/portfolio.js';
 import { GithubIcon, LinkedinIcon } from '../lib/icons.jsx';
 
-// Opens Gmail's compose window in a new tab (instead of the default mail app, e.g. Outlook).
+// open gmail compose instead of the default mail app
 export const emailHref = personal.email
   ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personal.email)}`
   : '';

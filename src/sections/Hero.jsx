@@ -1,16 +1,14 @@
-// First screen: photo, name, headline, top skills and the Contact Me button.
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { personal, skills } from '../data/portfolio.js';
 import SocialLinks from '../components/SocialLinks.jsx';
 
-// Words from the headline (data/portfolio.js) shown in the accent italic.
+// these words get the italic accent
 const ACCENT_WORDS = ['Code', 'Possibilities.'];
-// A short, static list of skills shown under the headline.
+// first 5 skills under the headline
 const TOP_SKILLS = skills.slice(0, 5).map((s) => s.name);
 
-/** One calm fade for the whole hero — no sliding or cycling text. */
 const fade = {
   initial: { opacity: 0, y: 8 },
   animate: { opacity: 1, y: 0 },
@@ -40,7 +38,7 @@ export default function Hero() {
       aria-labelledby="hero-name"
       className="relative flex items-center overflow-hidden pt-28 pb-20 sm:pt-32 lg:min-h-[100svh]"
     >
-      {/* still background: faint dot pattern and soft colour */}
+      {/* background */}
       <div
         aria-hidden="true"
         className="dot-bg absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"

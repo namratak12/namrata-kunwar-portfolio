@@ -1,7 +1,6 @@
-// Starting point: loads the fonts and styles, then puts <App /> on the page. You rarely need to touch this.
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-// Self-hosted fonts (no external requests)
+// fonts
 import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import '@fontsource-variable/manrope/wght.css';

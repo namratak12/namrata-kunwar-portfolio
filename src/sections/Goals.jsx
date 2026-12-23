@@ -1,4 +1,3 @@
-// Goals: areas you want to work in, your strengths and certifications.
 import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Award } from 'lucide-react';
 import { certifications, goals } from '../data/portfolio.js';

@@ -1,11 +1,9 @@
-/* Colours (light and dark), fonts, and shared styles like buttons and cards. */
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------- Colour tokens (edit here to restyle the whole site) ---------- */
+/* colours */
 :root {
-  /* Light: soft lilac-white, mauve accent, dusty rose highlight */
   --bg: #f8f6f8;
   --surface: #ffffff;
   --surface-2: #f1edf2;
@@ -20,7 +18,6 @@
 }
 
 .dark {
-  /* Dark: deep plum-black, soft mauve accent, rose highlight */
   --bg: #120f15;
   --surface: #1a161e;
   --surface-2: #221d27;
@@ -85,7 +82,7 @@
   }
 }
 
-/* ---------- Reusable building blocks ---------- */
+/* shared styles */
 @utility container-x {
   @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
 }
@@ -121,13 +118,13 @@
   background-size: 56px 56px;
 }
 
-/* ---------- Still dot pattern for the hero ---------- */
+/* dots behind the hero */
 @utility dot-bg {
   background-image: radial-gradient(var(--grid) 1.2px, transparent 1.2px);
   background-size: 28px 28px;
 }
 
-/* ---------- Pixel robot speech bubble ---------- */
+/* robot speech bubble */
 .pixel-bubble {
   background: #fff;
   box-shadow:

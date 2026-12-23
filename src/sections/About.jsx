@@ -1,4 +1,3 @@
-// About me: the big sentence and the profile card next to it.
 import { about, personal } from '../data/portfolio.js';
 import Reveal from '../components/Reveal.jsx';
 
@@ -15,7 +14,6 @@ export default function About() {
           </p>
         </Reveal>
 
-        {/* short profile card fills the right side */}
         <Reveal delay={0.1} className="lg:col-span-5">
           <div className="card p-7 sm:p-8">
             <p className="font-display text-2xl">{personal.name}</p>

@@ -1,4 +1,3 @@
-// Helper: the small label + big heading used at the top of sections.
 import Reveal from './Reveal.jsx';
 
 export default function SectionHeading({ eyebrow, title, intro, id }) {

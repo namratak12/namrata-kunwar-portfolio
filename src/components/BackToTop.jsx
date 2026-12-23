@@ -1,4 +1,3 @@
-// The round button that scrolls back to the top.
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import { useEffect, useState } from 'react';

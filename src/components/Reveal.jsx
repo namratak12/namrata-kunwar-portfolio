@@ -1,7 +1,6 @@
-// Helper: fades a block in when it scrolls into view.
 import { motion } from 'framer-motion';
 
-/** Gently fades its children into view once, on scroll. */
+// fade in once when scrolled into view
 export default function Reveal({ children, delay = 0, y = 12, className = '', as = 'div' }) {
   const M = motion[as];
   return (
