@@ -26,28 +26,38 @@ export const personal = {
 };
 
 export const about = {
-  // One sentence — it lights up word by word as visitors scroll.
+  // One sentence, shown large.
   statement:
     'I’m a Computer Engineering student who loves figuring out how things work — and turning ideas into clean, useful software.',
-  facts: ['Computer Engineering', 'Software & Web', 'AI & ML', 'Nepal'],
+  // The short profile card next to it. label: value
+  profile: [
+    { label: 'Studying', value: 'Computer Engineering' },
+    { label: 'Based in', value: 'Nepal' },
+    { label: 'Focus', value: 'Software, Web, AI & ML' },
+    { label: 'Languages', value: 'Python, C, C++, JavaScript' },
+  ],
 };
 
-/** SKILLS — add or remove freely. icon: Code2, Globe, Layers, Wrench, Database */
+/**
+ * SKILLS — add or remove freely.
+ * group: Languages, Web or Tools (any new group name makes a new column)
+ * icon: Code2, Globe, Layers, Wrench, Database
+ */
 export const skills = [
-  { name: 'Python', icon: 'Code2' },
-  { name: 'C', icon: 'Code2' },
-  { name: 'C++', icon: 'Code2' },
-  { name: 'JavaScript', icon: 'Code2' },
-  { name: 'HTML', icon: 'Globe' },
-  { name: 'CSS', icon: 'Globe' },
-  { name: 'Tailwind CSS', icon: 'Globe' },
-  { name: 'Django', icon: 'Layers' },
-  { name: 'Git', icon: 'Wrench' },
-  { name: 'GitHub', icon: 'Wrench' },
-  { name: 'SQL', icon: 'Database' },
+  { name: 'Python', group: 'Languages', icon: 'Code2' },
+  { name: 'C', group: 'Languages', icon: 'Code2' },
+  { name: 'C++', group: 'Languages', icon: 'Code2' },
+  { name: 'JavaScript', group: 'Languages', icon: 'Code2' },
+  { name: 'HTML', group: 'Web', icon: 'Globe' },
+  { name: 'CSS', group: 'Web', icon: 'Globe' },
+  { name: 'Tailwind CSS', group: 'Web', icon: 'Globe' },
+  { name: 'Django', group: 'Web', icon: 'Layers' },
+  { name: 'Git', group: 'Tools', icon: 'Wrench' },
+  { name: 'GitHub', group: 'Tools', icon: 'Wrench' },
+  { name: 'SQL', group: 'Languages', icon: 'Database' },
 ];
 
-/** INTERESTS — shown as scrolling ribbons */
+/** INTERESTS — shown as a grid of tiles */
 export const interests = [
   { title: 'Software Development', icon: 'Terminal' },
   { title: 'Web Development', icon: 'Globe' },
