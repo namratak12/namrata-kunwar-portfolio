@@ -20,7 +20,7 @@ export const personal = {
 };
 
 export const about = {
-  statement: 'I’m a Computer Engineering student who enjoys learning how software works.',
+  statement: 'I’m a Computer Engineering student interested in software and web development.',
   // profile card next to the sentence
   profile: [
     { label: 'Studying', value: 'Computer Engineering' },
