@@ -20,14 +20,17 @@ export const personal = {
 };
 
 export const about = {
-  statement:
-    'I’m a Computer Engineering student who loves figuring out how things work — and turning ideas into clean, useful software.',
+  statement: 'I’m a Computer Engineering student from Nepal, still learning and building one small project at a time.',
+  text: [
+    'Right now I’m getting better at Python, C and C++, and learning the basics of web development with HTML, CSS and JavaScript.',
+    'I like understanding how things work before I use them. I’m also curious about AI and machine learning and want to learn more about them.',
+  ],
   // profile card next to the sentence
   profile: [
     { label: 'Studying', value: 'Computer Engineering' },
     { label: 'Based in', value: 'Nepal' },
-    { label: 'Focus', value: 'Software, Web, AI & ML' },
-    { label: 'Languages', value: 'Python, C, C++, JavaScript' },
+    { label: 'Interested in', value: 'Software, Web, AI & ML' },
+    { label: 'Learning', value: 'Python, C, C++, JavaScript' },
   ],
 };
 

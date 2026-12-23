@@ -12,6 +12,11 @@ export default function About() {
           <p className="font-display text-3xl leading-[1.2] tracking-tight sm:text-5xl sm:leading-[1.15]">
             {about.statement}
           </p>
+          {about.text?.map((t) => (
+            <p key={t} className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+              {t}
+            </p>
+          ))}
         </Reveal>
 
         <Reveal delay={0.1} className="lg:col-span-5">
